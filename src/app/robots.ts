@@ -1,12 +1,16 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marwan-dev.pages.dev";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://marwan-dev.vercel.app/sitemap.xml",
-    host: "https://marwan-dev.vercel.app",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
