@@ -760,7 +760,7 @@ export default function PortfolioClient() {
                   <span>
                     © 2026 {PROFILE.name} ({PROFILE.brand})
                   </span>
-                  <span className="font-mono-meta">marwan-dev.vibescode-dev.workers.dev</span>
+                  <span className="font-mono-meta">marwanruagadi.pages.dev</span>
                   <a
                     href={PROFILE.githubUrl}
                     target="_blank"
