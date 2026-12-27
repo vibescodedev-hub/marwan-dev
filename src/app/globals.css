@@ -581,9 +581,83 @@ dialog.case-drawer::backdrop {
   }
 }
 
+dialog.case-drawer-wide {
+  width: min(100vw, 56rem);
+}
+
+/* Native <dialog> centered certificate image lightbox */
+dialog.cert-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(94vw, 56rem);
+  max-width: 94vw;
+  max-height: 92dvh;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background-color: var(--paper-elevated);
+  color: var(--ink);
+  box-shadow: 0 28px 72px -24px rgb(0 0 0 / 0.55);
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-expo);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cert-lightbox {
+    transform: translateY(12px);
+  }
+}
+
+dialog.cert-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cert-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-out-expo);
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.cert-lightbox[open]):where(:not([data-closing])) {
+  display: flex;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0);
+
+    @starting-style {
+      transform: translateY(12px);
+    }
+  }
+
+  &::backdrop {
+    background-color: var(--backdrop-tint);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   dialog.case-drawer,
-  dialog.case-drawer::backdrop {
+  dialog.case-drawer::backdrop,
+  dialog.cert-lightbox,
+  dialog.cert-lightbox::backdrop {
     transition-duration: 100ms;
   }
 }

@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import {
+  ARCHIVED_PROJECTS,
   CAPABILITIES,
   CONTACT_SERVICES,
   PROFILE,
@@ -18,8 +19,11 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/content";
+import { ArchivedProjectsDialog } from "./ArchivedProjectsDialog";
+import { CertificatesSection } from "./CertificatesSection";
 import { EntryLoader } from "./EntryLoader";
 import {
+  ArchiveIcon,
   ArrowDownIcon,
   ArrowSwap,
   ArrowUpIcon,
@@ -69,6 +73,7 @@ export default function PortfolioClient() {
     CONTACT_SERVICES[0].id
   );
   const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [archiveOpen, setArchiveOpen] = useState(false);
   const [drawerDir, setDrawerDir] = useState<"next" | "prev" | "none">("none");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [witaTime, setWitaTime] = useState<string>("");
@@ -176,7 +181,7 @@ export default function PortfolioClient() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (selected) return;
+      if (selected || archiveOpen) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -196,7 +201,7 @@ export default function PortfolioClient() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected, toggleTheme, toggleLang]);
+  }, [selected, archiveOpen, toggleTheme, toggleLang]);
 
   // Progressive section/card reveal using IntersectionObserver
   useEffect(() => {
@@ -378,6 +383,9 @@ export default function PortfolioClient() {
             </a>
             <a href="#about" className="nav-link hidden hover:text-[var(--ink)] sm:inline">
               {UI_COPY.navAbout[lang]}
+            </a>
+            <a href="#certificates" className="nav-link hidden hover:text-[var(--ink)] sm:inline">
+              {UI_COPY.navCertificates[lang]}
             </a>
             <a href="#contact" className="nav-link hidden hover:text-[var(--ink)] sm:inline">
               {UI_COPY.navContact[lang]}
@@ -592,9 +600,27 @@ export default function PortfolioClient() {
                 <ProjectCarousel
                   projects={visibleProjects}
                   lang={lang}
-                  drawerOpen={Boolean(selected)}
+                  drawerOpen={Boolean(selected) || archiveOpen}
                   onSelect={handleOpenProject}
                 />
+              </div>
+
+              <div className="mx-auto mt-8 flex max-w-5xl items-center justify-center px-5 sm:justify-end sm:px-8">
+                <Magnetic strength={4}>
+                  <button
+                    type="button"
+                    onClick={() => setArchiveOpen(true)}
+                    className="ui-btn group inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--rule)] bg-[var(--paper-elevated)]/92 px-4 py-2.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--rule-strong)] hover:bg-[var(--surface)]"
+                  >
+                    <ArchiveIcon className="h-4 w-4 text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink)]" />
+                    <span className="btn-label">
+                      {UI_COPY.archivedProjectsBtn[lang]}
+                    </span>
+                    <span className="font-mono-meta rounded-md border border-[var(--rule)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] text-[var(--ink-muted)]">
+                      {ARCHIVED_PROJECTS.length}
+                    </span>
+                  </button>
+                </Magnetic>
               </div>
             </section>
 
@@ -654,6 +680,9 @@ export default function PortfolioClient() {
                 </div>
               </div>
             </section>
+
+            {/* Certificates — image previews only, zero external links */}
+            <CertificatesSection lang={lang} />
 
             {/* Contact Service Footer — direct WhatsApp & Email */}
             <footer
@@ -803,6 +832,13 @@ export default function PortfolioClient() {
         lang={lang}
         onClose={() => setSelected(null)}
         onNavigate={handleNavigateProject}
+      />
+
+      {/* Native top-layer <dialog> archived projects showcase */}
+      <ArchivedProjectsDialog
+        open={archiveOpen}
+        lang={lang}
+        onClose={() => setArchiveOpen(false)}
       />
     </div>
   );

@@ -43,6 +43,15 @@ export interface TechStackItem {
   name: string;
 }
 
+export interface CertificateItem {
+  id: string;
+  title: LocalizedText;
+  issuer: string;
+  year: string;
+  topics: { id: string[]; en: string[] };
+  image: string;
+}
+
 export const PROFILE = {
   brand: "marwan-dev",
   name: "Marwan Ruagadi",
@@ -352,6 +361,278 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const ARCHIVED_PROJECTS: ProjectItem[] = [
+  {
+    id: "oppo-pocket-server",
+    title: "OPPO Pocket Server",
+    year: "2026",
+    category: "tools",
+    status: { id: "Arsip", en: "Archived" },
+    summary: {
+      id: "Ponsel Android dijadikan server pribadi: dashboard, file server, dan AI lokal.",
+      en: "Android phone repurposed as a personal server with dashboard, file server, and local AI.",
+    },
+    role: { id: "Systems & Backend", en: "Systems & Backend" },
+    description: {
+      id: "Mengubah perangkat Android via Termux menjadi server pribadi hemat daya lengkap dengan antarmuka monitoring, layanan file lokal, HTTP API berbasis Python, serta inferensi model bahasa lokal memakai llama.cpp.",
+      en: "Turned an Android device via Termux into a low-power personal server complete with a monitoring dashboard, local file service, Python HTTP API, and local LLM inference via llama.cpp.",
+    },
+    highlights: {
+      id: [
+        "Berjalan penuh di Android / Termux tanpa server eksternal",
+        "Menyediakan dashboard status, file server, dan endpoint HTTP API",
+        "Mendukung inferensi model AI lokal menggunakan llama.cpp",
+      ],
+      en: [
+        "Runs entirely on Android / Termux without external servers",
+        "Provides a status dashboard, file server, and HTTP API endpoints",
+        "Supports local AI model inference powered by llama.cpp",
+      ],
+    },
+    stack: ["Python", "Termux", "Android", "llama.cpp", "HTTP API"],
+    image: "/assets/pocket-server-cover.webp",
+  },
+  {
+    id: "meridian",
+    title: "Meridian: AI Operations Dashboard",
+    year: "2026",
+    category: "tools",
+    status: { id: "Arsip", en: "Archived" },
+    summary: {
+      id: "Dashboard operasi AI dengan agent runtime lokal: streaming tool loop dan MCP server.",
+      en: "AI operations dashboard with a local agent runtime, streaming tool loop, and MCP server.",
+    },
+    role: { id: "Full-stack & AI Runtime", en: "Full-stack & AI Runtime" },
+    description: {
+      id: "Antarmuka kendali agent lokal berbasis React dan Express 5 dengan alur eksekusi tool streaming via SSE, integrasi MCP SDK, validasi skema Zod 4, CSP ketat, approval gate sebelum aksi sensitif, serta penyimpanan kredensial terenkripsi.",
+      en: "Local agent control interface built with React and Express 5 featuring SSE streaming tool loops, MCP SDK integration, Zod 4 schema validation, strict CSP, explicit approval gates before sensitive actions, and encrypted credential storage.",
+    },
+    highlights: {
+      id: [
+        "Streaming tool loop real-time berbasis SSE dan MCP SDK",
+        "Approval gate eksplisit dan validasi input Zod 4",
+        "Penerapan CSP dan penyimpanan kredensial terenkripsi",
+      ],
+      en: [
+        "Real-time SSE streaming tool loop and MCP SDK integration",
+        "Explicit approval gates and Zod 4 input validation",
+        "Strict CSP and encrypted credential storage",
+      ],
+    },
+    stack: ["React 18", "Vite", "Express 5", "Node.js", "MCP SDK", "SSE", "Zod 4"],
+    image: "/assets/meridian-cover.webp",
+  },
+  {
+    id: "lucy",
+    title: "Lucy: Desktop AI Companion",
+    year: "2026",
+    category: "graphics",
+    status: { id: "Arsip", en: "Archived" },
+    summary: {
+      id: "AI companion desktop: avatar 3D VRM, TTS lokal Kokoro-82M, dan LLM lokal.",
+      en: "Desktop AI companion featuring a 3D VRM avatar, local Kokoro-82M TTS, and local LLM.",
+    },
+    role: { id: "Frontend & AI Integration", en: "Frontend & AI Integration" },
+    description: {
+      id: "Aplikasi desktop berbasis Tauri v2 yang memadukan karakter 3D VRM interaktif dengan Three.js, sintesis suara lokal Kokoro-82M, serta penalaran teks lokal melalui Ollama tanpa ketergantungan cloud.",
+      en: "Tauri v2 desktop application combining an interactive 3D VRM avatar rendered with Three.js, local Kokoro-82M speech synthesis, and local LLM reasoning via Ollama with zero cloud dependency.",
+    },
+    highlights: {
+      id: [
+        "Rendering avatar 3D VRM real-time menggunakan Three.js",
+        "Sintesis suara lokal Kokoro-82M dan LLM lokal via Ollama",
+        "Dibungkus sebagai aplikasi desktop ringan dengan Tauri v2",
+      ],
+      en: [
+        "Real-time 3D VRM avatar rendering with Three.js",
+        "Local Kokoro-82M TTS and local LLM execution via Ollama",
+        "Packaged as a lightweight desktop app with Tauri v2",
+      ],
+    },
+    stack: ["TypeScript", "Three.js", "React", "Python", "Tauri v2", "Ollama"],
+    image: "/assets/lucy-cover.webp",
+  },
+  {
+    id: "rat-safety-simulator",
+    title: "RAT // Safety Simulator",
+    year: "2026",
+    category: "tools",
+    status: { id: "Arsip", en: "Archived" },
+    summary: {
+      id: "Simulator edukasi blue-team: skenario sintetis, consent eksplisit, kill switch, dan triase SOC.",
+      en: "Blue-team educational simulator with synthetic scenarios, explicit consent, kill switch, and SOC triage.",
+    },
+    role: { id: "Security Tooling Developer", en: "Security Tooling Developer" },
+    description: {
+      id: "Platform simulasi defensif yang dirancang untuk pembelajaran keamanan tanpa aktivitas berbahaya nyata. Seluruh skenario bersifat sintetis, dilengkapi consent eksplisit, mekanisme kill switch instan, serta alur triase ala SOC.",
+      en: "Defensive simulation platform built for safe security education without real-world malicious activity. Every scenario is synthetic and paired with explicit consent, an instant kill switch, and SOC-style triage workflows.",
+    },
+    highlights: {
+      id: [
+        "Skenario telemetri sintetis aman untuk pelatihan blue-team",
+        "Consent eksplisit dan kill switch penghenti simulasi instan",
+        "Backend Express 5 + SQLite dengan validasi skema Zod",
+      ],
+      en: [
+        "Safe synthetic telemetry scenarios for blue-team training",
+        "Explicit consent flow and instant simulation kill switch",
+        "Express 5 + SQLite backend with Zod schema validation",
+      ],
+    },
+    stack: ["React 19", "Vite 7", "Express 5", "Node.js 22", "SQLite", "Zod"],
+    image: "/assets/rat-safety-cover.webp",
+  },
+  {
+    id: "artex",
+    title: "ARTEX: Open-Source Security Tool (Riset)",
+    year: "2026",
+    category: "tools",
+    status: { id: "Arsip Riset", en: "Research Archive" },
+    summary: {
+      id: "Alat keamanan open-source untuk riset DAST, pengujian OSINT, dan membedah sistem kompleks.",
+      en: "Open-source security tooling study for DAST, OSINT testing, and dissecting complex systems.",
+    },
+    role: { id: "Security Researcher", en: "Security Researcher" },
+    description: {
+      id: "Arsip riset eksplorasi alat keamanan open-source di lingkungan lab terisolasi berbasis Docker untuk memahami pola pemetaan permukaan serangan, automasi DAST, serta dokumentasi temuan terstruktur.",
+      en: "Research archive exploring open-source security tooling inside an isolated Docker lab to study attack-surface mapping, DAST automation, and structured findings documentation.",
+    },
+    highlights: {
+      id: [
+        "Dijalankan di lingkungan lab Docker yang terisolasi",
+        "Fokus pada metodologi DAST, OSINT, dan analisis arsitektur",
+        "Referensi awal sebelum pengembangan alur asesmen modern",
+      ],
+      en: [
+        "Executed inside an isolated Docker laboratory environment",
+        "Focused on DAST, OSINT methodology, and architecture analysis",
+        "Early reference informing subsequent assessment workflows",
+      ],
+    },
+    stack: ["DAST", "OSINT", "Docker"],
+    image: "/assets/artex-cover.svg",
+  },
+  {
+    id: "website-kelas-v1",
+    title: "Website Kelas v1 (React + PHP)",
+    year: "2026",
+    category: "web",
+    status: { id: "Legacy", en: "Legacy" },
+    summary: {
+      id: "Versi pertama website kelas: full CRUD, galeri, dan deploy multi-platform.",
+      en: "First generation class portal featuring full CRUD, gallery, and multi-platform deploy.",
+    },
+    role: { id: "Full-stack Developer", en: "Full-stack Developer" },
+    description: {
+      id: "Generasi pertama portal kelas sebelum migrasi ke arsitektur Next.js 15 + Supabase. Dibangun dengan React 18, Vite, backend PHP 8.4, dan database SQLite sebagai fondasi alur pengelolaan data kelas.",
+      en: "First generation class portal prior to migrating to Next.js 15 + Supabase. Built with React 18, Vite, a PHP 8.4 backend, and SQLite as the initial foundation for class operations.",
+    },
+    highlights: {
+      id: [
+        "Implementasi full CRUD dan galeri dengan PHP 8.4 + SQLite",
+        "Menjadi fondasi fitur sebelum migrasi penuh ke Next.js 15",
+        "Diarsipkan untuk mendokumentasikan evolusi arsitektur web",
+      ],
+      en: [
+        "Full CRUD and gallery implementation using PHP 8.4 + SQLite",
+        "Established feature foundation prior to migrating to Next.js 15",
+        "Archived to document web architecture evolution",
+      ],
+    },
+    stack: ["React 18", "Vite", "PHP 8.4", "SQLite"],
+    image: "/assets/website-kelas-v1-illustration.svg",
+  },
+  {
+    id: "dark-eagle",
+    title: "Dark Eagle",
+    year: "2026",
+    category: "tools",
+    status: { id: "Legacy", en: "Legacy" },
+    summary: {
+      id: "Arsip awal riset dan pembelajaran etis keamanan web berbasis Python.",
+      en: "Early ethical web security research and learning archive built in Python.",
+    },
+    role: { id: "Solo Researcher", en: "Solo Researcher" },
+    description: {
+      id: "Eksperimen pembelajaran awal mengenai struktur permintaan HTTP, pengenalan mekanisme kerentanan web, dan prinsip keamanan etis menggunakan Python. Disimpan sebatas arsip studi.",
+      en: "Early learning experiment exploring HTTP request mechanics, web vulnerability fundamentals, and ethical security principles using Python. Preserved strictly as a study archive.",
+    },
+    highlights: {
+      id: [
+        "Eksperimen Python awal untuk studi keamanan aplikasi web",
+        "Fokus pada pemahaman konsep dasar dan etika pengujian",
+        "Disimpan sebagai arsip sejarah eksperimen teknis",
+      ],
+      en: [
+        "Early Python experiment for studying web application security",
+        "Focused on core fundamentals and ethical testing principles",
+        "Preserved as a historical technical study archive",
+      ],
+    },
+    stack: ["Python"],
+    image: "/assets/dark-eagle-illustration.svg",
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "ventoy-mok",
+    title: {
+      id: "Sertifikat Digital Root CA: MOK (UEFI Secure Boot)",
+      en: "Root CA Digital Certificate: MOK (UEFI Secure Boot)",
+    },
+    issuer: "Ventoy Project",
+    year: "2026",
+    topics: {
+      id: ["UEFI Secure Boot", "MOK", "PKI"],
+      en: ["UEFI Secure Boot", "MOK", "PKI"],
+    },
+    image: "/assets/cert-ventoy-mok.webp",
+  },
+  {
+    id: "fcc-rwd",
+    title: {
+      id: "Responsive Web Design (300 jam)",
+      en: "Responsive Web Design (300 hours)",
+    },
+    issuer: "freeCodeCamp",
+    year: "2026",
+    topics: {
+      id: ["HTML", "CSS"],
+      en: ["HTML", "CSS"],
+    },
+    image: "/assets/cert-fcc-rwd.webp",
+  },
+  {
+    id: "meta-fedl",
+    title: {
+      id: "Front End Development Libraries",
+      en: "Front End Development Libraries",
+    },
+    issuer: "Meta × Coursera",
+    year: "2026",
+    topics: {
+      id: ["React", "Front-end"],
+      en: ["React", "Front-end"],
+    },
+    image: "/assets/cert-meta-fedl.webp",
+  },
+  {
+    id: "elc-programmer",
+    title: {
+      id: "Programmer (Kompetensi Keahlian)",
+      en: "Programmer (Skill Competency)",
+    },
+    issuer: "eLearning College",
+    year: "2026",
+    topics: {
+      id: ["Pemrograman"],
+      en: ["Programming"],
+    },
+    image: "/assets/cert-elc-programmer.webp",
+  },
+];
+
 export const CAPABILITIES: CapabilityGroup[] = [
   {
     group: { id: "Web & Arsitektur Sistem", en: "Web & Systems Architecture" },
@@ -374,9 +655,30 @@ export const UI_COPY = {
   navWork: { id: "Karya", en: "Work" },
   navStack: { id: "Stack", en: "Stack" },
   navAbout: { id: "Tentang", en: "About" },
+  navCertificates: { id: "Sertifikat", en: "Certificates" },
   navContact: { id: "Kontak", en: "Contact" },
   workTitle: { id: "Karya pilihan", en: "Selected work" },
   workCount: { id: "proyek", en: "projects" },
+  certificatesTitle: { id: "Sertifikat", en: "Certificates" },
+  certificatesSubtitle: {
+    id: "Klik gambar untuk melihat pratinjau penuh.",
+    en: "Click any certificate to inspect the full image.",
+  },
+  certificatesCount: { id: "sertifikat", en: "certificates" },
+  viewCertificate: { id: "Perbesar", en: "Inspect" },
+  archivedProjectsBtn: {
+    id: "Project yang di arsipkan",
+    en: "Archived projects",
+  },
+  archivedProjectsTitle: {
+    id: "Project yang di arsipkan",
+    en: "Archived projects",
+  },
+  archivedProjectsNote: {
+    id: "Proyek terdahulu dan eksperimen yang disimpan sebagai arsip teknis.",
+    en: "Earlier projects and experiments preserved as a technical archive.",
+  },
+  backToArchive: { id: "Kembali ke arsip", en: "Back to archive" },
   filterAll: { id: "Semua", en: "All" },
   filterWeb: { id: "Web", en: "Web" },
   filterGraphics: { id: "Grafis & 3D", en: "Graphics & 3D" },
