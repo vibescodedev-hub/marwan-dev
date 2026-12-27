@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marwan-dev.pages.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marwan-dev-16n.pages.dev";
 const SITE_TITLE = "Marwan Ruagadi — Systems Engineer & DAST OWASP Researcher";
 const SITE_DESCRIPTION =
   "Systems Engineer & DAST OWASP Researcher from Palu, Indonesia. Deterministic web security assessments (OWASP / WSTG), full-stack systems, MCP AI runtimes, and WebGL graphics compute.";
