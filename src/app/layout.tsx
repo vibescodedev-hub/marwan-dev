@@ -132,8 +132,26 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <script src="/beacon.js" data-site="marwanruagadi.pages.dev" defer />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <a
+          href="/trap/internal-archive"
+          aria-hidden="true"
+          tabIndex={-1}
+          rel="nofollow"
+          style={{
+            position: "absolute",
+            left: "-9999px",
+            width: 1,
+            height: 1,
+            overflow: "hidden",
+          }}
+        >
+          Archive
+        </a>
+      </body>
     </html>
   );
 }

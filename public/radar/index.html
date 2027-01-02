@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Traffic Radar — marwanruagadi.pages.dev</title>
+  <style>
+    :root {
+      --ease-amicro: cubic-bezier(0.16, 1, 0.3, 1);
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Dark Theme (Default — Amicro exact monochrome tokens) */
+    html.dark {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --card-hover: #171717;
+      --stage: #0e0e0e;
+      --stage-alt: #131313;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.20);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --grid-line: rgba(255, 255, 255, 0.055);
+      --text: #f5f5f5;
+      --text-muted: #a3a3a3;
+      --text-dim: #71717a;
+      --pill-bg: rgba(255, 255, 255, 0.05);
+      --pill-border: rgba(255, 255, 255, 0.10);
+      --invert-bg: #ffffff;
+      --invert-fg: #09090b;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.30);
+      --shadow-tt: 0 12px 28px rgba(0, 0, 0, 0.55);
+      --tooltip-bg: #000000;
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+      --code-bg: #0b0b0b;
+
+      /* Monochrome 4-tier opacity ramp (Amicro signature) */
+      --s0: #ffffff;                  /* manusia */
+      --s1: rgba(255, 255, 255, 0.68);/* bot-google */
+      --s2: rgba(255, 255, 255, 0.40);/* ai */
+      --s3: rgba(255, 255, 255, 0.18);/* scraper-nyasar */
+
+      /* Scrollbar (Amicro dark inverted) */
+      --sb-track: #191919;
+      --sb-thumb: #ffffff;
+      --sb-thumb-hover: #e4e4e7;
+    }
+
+    /* Light Theme (Amicro exact light tokens) */
+    html.light {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --card-hover: #fcfcfc;
+      --stage: #f4f4f6;
+      --stage-alt: #f4f4f6;
+      --border: #e5e5e5;
+      --border-hover: #d4d4d4;
+      --border-strong: #18181b;
+      --grid-line: rgba(0, 0, 0, 0.06);
+      --text: #09090b;
+      --text-muted: #52525b;
+      --text-dim: #a1a1aa;
+      --pill-bg: #f4f4f5;
+      --pill-border: #e4e4e7;
+      --invert-bg: #09090b;
+      --invert-fg: #ffffff;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-tt: 0 10px 24px rgba(0, 0, 0, 0.12);
+      --tooltip-bg: #ffffff;
+      --modal-backdrop: rgba(9, 9, 11, 0.42);
+      --code-bg: #f4f4f6;
+
+      /* Monochrome 4-tier opacity ramp */
+      --s0: #09090b;
+      --s1: rgba(9, 9, 11, 0.68);
+      --s2: rgba(9, 9, 11, 0.40);
+      --s3: rgba(9, 9, 11, 0.18);
+
+      /* Scrollbar (Amicro light) */
+      --sb-track: #f1f1f4;
+      --sb-thumb: #18181b;
+      --sb-thumb-hover: #09090b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    *::-webkit-scrollbar { width: 9px; height: 9px; }
+    *::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 10px; }
+    *::-webkit-scrollbar-thumb { background: var(--sb-thumb); border-radius: 10px; }
+    *::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s var(--ease-amicro), color 0.25s var(--ease-amicro);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 22px 52px;
+    }
+
+    /* Subtle Amicro entrance motion */
+    @keyframes amicroIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .reveal {
+      animation: amicroIn 0.35s var(--ease-amicro) both;
+    }
+
+    .d1 { animation-delay: 0.04s; }
+    .d2 { animation-delay: 0.08s; }
+    .d3 { animation-delay: 0.12s; }
+    .d4 { animation-delay: 0.16s; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text);
+      animation: pulseDot 2s infinite;
+    }
+
+    .live-pill.offline .live-dot {
+      opacity: 0.35;
+      animation: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-family: var(--mono);
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 10px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-family: var(--mono);
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease-amicro);
+    }
+
+    .segmented button:hover {
+      color: var(--text);
+    }
+
+    .segmented button.active {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      font-weight: 650;
+    }
+
+    select, .btn {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s var(--ease-amicro), background 0.2s var(--ease-amicro), transform 0.12s var(--ease-amicro);
+    }
+
+    select:hover, .btn:hover {
+      border-color: var(--border-hover);
+      background: var(--card-hover);
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-invert {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      border-color: var(--invert-bg);
+      font-weight: 600;
+    }
+
+    .btn-invert:hover {
+      opacity: 0.88;
+      background: var(--invert-bg);
+      border-color: var(--invert-bg);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Amicro Mono Rounded Card (signature rounded-3xl double-container) */
+    .amicro-card {
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.22s var(--ease-amicro), background 0.22s var(--ease-amicro), transform 0.18s var(--ease-amicro);
+      overflow: hidden;
+    }
+
+    .amicro-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .card-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .card-delta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .inner-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      border-radius: 14px;
+      background: var(--stage-alt);
+      padding: 10px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Row 1: Hero MonoRoundedKpiCard + 4 Category Mono KPI Cards */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-kpi {
+      min-height: 290px;
+    }
+
+    .hero-kpi .card-num {
+      font-size: 32px;
+    }
+
+    .kpi-stage {
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8px 10px 4px;
+    }
+
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-kpi {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-family: inherit;
+      min-height: 139px;
+      padding: 13px 14px;
+    }
+
+    .mini-kpi:hover {
+      transform: translateY(-1px);
+    }
+
+    .mini-kpi.active {
+      border-color: var(--invert-bg);
+      box-shadow: 0 0 0 1px var(--invert-bg) inset, var(--shadow-card);
+    }
+
+    .mini-kpi .card-num {
+      font-size: 22px;
+    }
+
+    .mini-kpi .inner-stage {
+      height: 56px;
+      padding: 6px 8px 2px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .mini-kpi-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 6px;
+      padding: 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Row 2: MonoRoundedStackedBarChart + MonoRoundedDonutChart */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .chart-card {
+      min-height: 290px;
+    }
+
+    .chart-stage {
+      height: 215px;
+      padding: 12px 10px 8px;
+    }
+
+    .donut-stage {
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6px;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .donut-center .dc-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .donut-center .dc-lbl {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 8px 2px 0;
+    }
+
+    .legend-inline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Tooltip (exact Amicro mono border tooltip) */
+    .tt {
+      position: absolute;
+      pointer-events: none;
+      background: var(--tooltip-bg);
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text);
+      box-shadow: var(--shadow-tt);
+      display: none;
+      z-index: 20;
+      min-width: 145px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tt-title {
+      color: var(--text-dim);
+      margin-bottom: 5px;
+      font-size: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 3px 0;
+    }
+
+    .tt-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Row 3: Compact Bento Insights */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .insight-stage {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meter-name {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 550;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .meter-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .meter-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--text);
+      transition: width 0.35s var(--ease-amicro);
+    }
+
+    .meter-meta {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Live Feed Table */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tab {
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s var(--ease-amicro);
+    }
+
+    .tab:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .tab.active {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      border-color: var(--invert-bg);
+      font-weight: 650;
+    }
+
+    .search-input {
+      background: var(--stage);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.18s var(--ease-amicro);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .table-stage {
+      padding: 2px 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th {
+      text-align: left;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 9px 8px 7px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    tbody tr.visit-row {
+      cursor: pointer;
+      transition: background 0.14s var(--ease-amicro);
+    }
+
+    tbody tr.visit-row:hover {
+      background: var(--pill-bg);
+    }
+
+    tbody tr.visit-row.flash {
+      animation: rowFlash 1.2s var(--ease-amicro);
+    }
+
+    @keyframes rowFlash {
+      0% { background: rgba(255, 255, 255, 0.16); }
+      100% { background: transparent; }
+    }
+
+    html.light tbody tr.visit-row.flash {
+      animation: rowFlashLight 1.2s var(--ease-amicro);
+    }
+
+    @keyframes rowFlashLight {
+      0% { background: rgba(9, 9, 11, 0.12); }
+      100% { background: transparent; }
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text);
+    }
+
+    .cat-pill.manusia {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      border-color: var(--invert-bg);
+    }
+
+    .cat-pill.scraper-nyasar {
+      border-style: dashed;
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .chip.solid {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      border-color: var(--invert-bg);
+      font-weight: 600;
+    }
+
+    .chip.dashed {
+      border-style: dashed;
+      color: var(--text);
+    }
+
+    .mono { font-family: var(--mono); }
+
+    .path-cell {
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .detail-row td {
+      background: var(--card);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-hover);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      font-size: 12px;
+    }
+
+    .detail-label {
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .detail-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .reasons-list {
+      margin: 3px 0 0;
+      padding-left: 16px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      padding: 28px 16px;
+      font-size: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border-hover);
+      border-radius: 24px;
+      width: min(760px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-tt);
+      animation: amicroIn 0.22s var(--ease-amicro);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+    }
+
+    .code-block {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 6px 0 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-hover);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-tt);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s var(--ease-amicro);
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .charts-grid { grid-template-columns: 1fr; }
+      .insights-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .mini-kpi-grid { grid-template-columns: 1fr; }
+      .search-input { min-width: 100%; }
+      .container { padding: 14px 14px 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Minimalist Mono Topbar -->
+    <header class="topbar reveal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" opacity="0.35"/>
+            <circle cx="12" cy="12" r="5" opacity="0.7"/>
+            <path d="M12 12 L18 6"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1>
+            Traffic Radar
+            <span id="livePill" class="live-pill"><span class="live-dot"></span><span id="liveText">LIVE</span></span>
+          </h1>
+          <div class="brand-sub" id="modeSubtitle">manusia · bot-google · ai · scraper-nyasar</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="siteSelect" title="Filter site">
+          <option value="all">Semua site</option>
+        </select>
+        <button class="btn btn-ghost" id="logoutBtn" title="Kunci dashboard">Keluar</button>
+        <button class="btn btn-invert" id="simulateBtn">+ Simulasi</button>
+        <button class="btn btn-ghost" id="clearDemoBtn" style="display:none;">Hapus Demo</button>
+        <button class="btn theme-btn" id="themeBtn" title="Ganti tema Dark / Light" aria-label="Ganti tema">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Row 1: Hero MonoRoundedKpiCard + 2x2 Category Mono Spark Cards -->
+    <section class="hero-grid reveal d1">
+      <div class="amicro-card hero-kpi">
+        <div class="card-head">
+          <div class="card-readout">
+            <span class="card-num" id="heroTotal">0</span>
+            <span class="card-delta" id="heroDelta">total requests</span>
+          </div>
+          <div class="segmented" id="rangeSwitch">
+            <button data-range="24h" class="active">24J</button>
+            <button data-range="7d">7H</button>
+            <button data-range="all">All</button>
+          </div>
+        </div>
+        <div class="inner-stage kpi-stage" id="heroStage">
+          <svg id="heroSplineSvg" width="100%" height="100%" role="img" aria-label="Total traffic rounded spline"></svg>
+          <div class="tt" id="heroTooltip"></div>
+        </div>
+      </div>
+
+      <div class="mini-kpi-grid" id="miniKpiGrid">
+        <button class="amicro-card mini-kpi" data-cat="manusia">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div class="card-readout">
+              <span class="card-num" id="num-manusia">0</span>
+              <span class="card-delta" id="pct-manusia">0%</span>
+            </div>
+            <span class="pill-tag"><span class="swatch-dot" style="background:var(--s0)"></span>Manusia</span>
+          </div>
+          <div class="inner-stage">
+            <svg id="spark-manusia" width="100%" height="100%"></svg>
+          </div>
+          <div class="mini-kpi-sub" id="meta-manusia">0 JS verified</div>
+        </button>
+
+        <button class="amicro-card mini-kpi" data-cat="bot-google">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div class="card-readout">
+              <span class="card-num" id="num-bot-google">0</span>
+              <span class="card-delta" id="pct-bot-google">0%</span>
+            </div>
+            <span class="pill-tag"><span class="swatch-dot" style="background:var(--s1)"></span>Google</span>
+          </div>
+          <div class="inner-stage">
+            <svg id="spark-bot-google" width="100%" height="100%"></svg>
+          </div>
+          <div class="mini-kpi-sub" id="meta-bot-google">0 FCrDNS valid</div>
+        </button>
+
+        <button class="amicro-card mini-kpi" data-cat="ai">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div class="card-readout">
+              <span class="card-num" id="num-ai">0</span>
+              <span class="card-delta" id="pct-ai">0%</span>
+            </div>
+            <span class="pill-tag"><span class="swatch-dot" style="background:var(--s2)"></span>AI</span>
+          </div>
+          <div class="inner-stage">
+            <svg id="spark-ai" width="100%" height="100%"></svg>
+          </div>
+          <div class="mini-kpi-sub" id="meta-ai">0 train · 0 search · 0 fetch</div>
+        </button>
+
+        <button class="amicro-card mini-kpi" data-cat="scraper-nyasar">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div class="card-readout">
+              <span class="card-num" id="num-scraper-nyasar">0</span>
+              <span class="card-delta" id="pct-scraper-nyasar">0%</span>
+            </div>
+            <span class="pill-tag"><span class="swatch-dot" style="background:var(--s3)"></span>Scraper</span>
+          </div>
+          <div class="inner-stage">
+            <svg id="spark-scraper-nyasar" width="100%" height="100%"></svg>
+          </div>
+          <div class="mini-kpi-sub" id="meta-scraper-nyasar">0 spoofed DNS</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Row 2: MonoRoundedStackedBarChart + MonoRoundedDonutChart -->
+    <section class="charts-grid reveal d2">
+      <div class="amicro-card chart-card">
+        <div class="card-head">
+          <div class="card-readout">
+            <span class="card-num" id="barTotal">0</span>
+            <span class="card-delta">distribusi per waktu</span>
+          </div>
+          <span class="pill-tag">4 Kelas Trafik</span>
+        </div>
+        <div class="inner-stage chart-stage" id="barStage">
+          <svg id="stackedBarSvg" width="100%" height="100%" role="img" aria-label="Grafik stacked bar"></svg>
+          <div class="tt" id="barTooltip"></div>
+        </div>
+        <div class="legend-inline">
+          <span><i class="swatch-dot" style="background:var(--s0)"></i>Manusia</span>
+          <span><i class="swatch-dot" style="background:var(--s1)"></i>Bot Google</span>
+          <span><i class="swatch-dot" style="background:var(--s2)"></i>AI Crawler</span>
+          <span><i class="swatch-dot" style="background:var(--s3)"></i>Scraper Nyasar</span>
+        </div>
+      </div>
+
+      <div class="amicro-card chart-card">
+        <div class="card-head">
+          <div class="card-readout">
+            <span class="card-num" id="donutTitle">100%</span>
+            <span class="card-delta" id="donutSub">share</span>
+          </div>
+          <span class="pill-tag" id="donutPill">4 Segments</span>
+        </div>
+        <div class="inner-stage donut-stage" id="donutStage">
+          <svg id="donutSvg" width="100%" height="100%" viewBox="0 0 220 220" style="max-width:210px;max-height:210px;"></svg>
+          <div class="donut-center">
+            <span class="dc-val" id="dcVal">0</span>
+            <span class="dc-lbl" id="dcLbl">TOTAL</span>
+          </div>
+        </div>
+        <div class="legend-inline" style="justify-content:center;">
+          <span>Hover segmen untuk detail</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Mono Bento Insights -->
+    <section class="insights-grid reveal d3">
+      <div class="amicro-card">
+        <div class="card-head">
+          <span class="mono" style="font-size:11.5px;font-weight:650;">Bot & AI Teraktif</span>
+          <span class="pill-tag">top 6</span>
+        </div>
+        <div class="inner-stage insight-stage" id="topAgents"></div>
+      </div>
+
+      <div class="amicro-card">
+        <div class="card-head">
+          <span class="mono" style="font-size:11.5px;font-weight:650;">Halaman Diintip</span>
+          <span class="pill-tag">paths</span>
+        </div>
+        <div class="inner-stage insight-stage" id="topPaths"></div>
+      </div>
+
+      <div class="amicro-card">
+        <div class="card-head">
+          <span class="mono" style="font-size:11.5px;font-weight:650;">Asal Manusia</span>
+          <span class="pill-tag">referrer</span>
+        </div>
+        <div class="inner-stage insight-stage" id="topReferers"></div>
+      </div>
+    </section>
+
+    <!-- Row 4: Live Log Table -->
+    <section class="amicro-card reveal d4">
+      <div class="toolbar">
+        <div class="tabs" id="catTabs">
+          <button class="tab active" data-cat="all">Semua</button>
+          <button class="tab" data-cat="manusia">Manusia</button>
+          <button class="tab" data-cat="bot-google">Bot Google</button>
+          <button class="tab" data-cat="ai">AI</button>
+          <button class="tab" data-cat="scraper-nyasar">Scraper Nyasar</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="searchInput" class="search-input" type="search" placeholder="cari path, ua, bot, ip..." />
+          <button class="btn btn-ghost" id="clearAllBtn">Bersihkan</button>
+        </div>
+      </div>
+
+      <div class="inner-stage table-stage">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kategori</th>
+                <th>Identitas</th>
+                <th>Path</th>
+                <th>Asal</th>
+                <th>Verifikasi</th>
+                <th>HTTP</th>
+              </tr>
+            </thead>
+            <tbody id="visitsBody">
+              <tr><td colspan="7" class="empty">Memuat log...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span>cloudflare d1 edge · amicro mono-rounded · ip hashed (sha-256) & masked (.x)</span>
+      <span id="feedCount">0 log</span>
+    </div>
+  </div>
+
+  <!-- Install Snippets Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:14px;font-family:var(--mono);font-weight:700;">Pasang Traffic Radar</h3>
+        <button class="btn" id="closeModalBtn">Tutup</button>
+      </div>
+      <div class="modal-body" id="snippetsBody">
+        <p class="mono" style="font-size:11.5px;color:var(--text-dim);margin-top:0;">Memuat snippet...</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop" id="authGate" role="dialog" aria-modal="true" style="z-index:90;">
+    <div class="modal" style="width:min(380px,100%);padding:22px;">
+      <div style="margin-bottom:14px;">
+        <div class="mono" style="font-size:10px;letter-spacing:0.08em;color:var(--text-dim);text-transform:uppercase;">Traffic Radar · Protected</div>
+        <h3 style="margin:4px 0 0;font-size:17px;letter-spacing:-0.02em;">Masukkan Kunci Akses</h3>
+      </div>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="authKeyInput" class="search-input" type="password" placeholder="RADAR_ADMIN_KEY" autocomplete="current-password" style="width:100%;min-width:0;" required />
+        <div id="authError" class="mono" style="font-size:11px;color:var(--text-muted);display:none;"></div>
+        <button class="btn btn-invert" type="submit" style="justify-content:center;padding:8px 12px;">Buka Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CATS = ['manusia', 'bot-google', 'ai', 'scraper-nyasar'];
+    const CAT_LABELS = {
+      manusia: 'Manusia',
+      'bot-google': 'Bot Google',
+      ai: 'AI',
+      'scraper-nyasar': 'Scraper Nyasar',
+    };
+
+    const state = {
+      range: '24h',
+      site: 'all',
+      category: 'all',
+      q: '',
+      expandedId: null,
+      visits: [],
+      stats: null,
+      hoverDonut: null,
+      searchTimer: null,
+    };
+
+    const esc = (str) =>
+      String(str ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[m]));
+
+    function getPalette() {
+      const dark = document.documentElement.classList.contains('dark');
+      return {
+        dark,
+        ink: dark ? '#FFFFFF' : '#09090B',
+        muted: dark ? '#71717A' : '#A1A1AA',
+        grid: dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+        series: dark
+          ? {
+              manusia: '#FFFFFF',
+              'bot-google': 'rgba(255,255,255,0.68)',
+              ai: 'rgba(255,255,255,0.40)',
+              'scraper-nyasar': 'rgba(255,255,255,0.18)',
+            }
+          : {
+              manusia: '#09090B',
+              'bot-google': 'rgba(9,9,11,0.68)',
+              ai: 'rgba(9,9,11,0.40)',
+              'scraper-nyasar': 'rgba(9,9,11,0.18)',
+            },
+      };
+    }
+
+    function applyTheme(mode) {
+      document.documentElement.classList.remove('dark', 'light');
+      document.documentElement.classList.add(mode);
+      localStorage.setItem('radar-theme', mode);
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML =
+        mode === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      if (state.stats) renderAllCharts();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function fmtTime(ts) {
+      const d = new Date(Number(ts));
+      const pad = (n) => String(n).padStart(2, '0');
+      const now = new Date();
+      if (d.toDateString() === now.toDateString()) {
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function fmtBucket(ts, range) {
+      const d = new Date(Number(ts));
+      const pad = (n) => String(n).padStart(2, '0');
+      if (range === '24h') return `${pad(d.getHours())}:00`;
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+    }
+
+    function pct(part, total) {
+      return total ? `${Math.round((part / total) * 100)}%` : '0%';
+    }
+
+    // Fritsch-Carlson monotone cubic spline path (matches Recharts type="monotone")
+    function monotonePath(pts) {
+      if (pts.length === 0) return '';
+      if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+      const n = pts.length;
+      const dx = [];
+      const dy = [];
+      const m = [];
+      for (let i = 0; i < n - 1; i++) {
+        dx[i] = pts[i + 1].x - pts[i].x;
+        dy[i] = pts[i + 1].y - pts[i].y;
+        m[i] = dx[i] === 0 ? 0 : dy[i] / dx[i];
+      }
+      const tangents = [m[0]];
+      for (let i = 1; i < n - 1; i++) {
+        if (m[i - 1] * m[i] <= 0) {
+          tangents[i] = 0;
+        } else {
+          tangents[i] = (m[i - 1] + m[i]) / 2;
+        }
+      }
+      tangents[n - 1] = m[n - 2];
+      for (let i = 0; i < n - 1; i++) {
+        if (Math.abs(m[i]) < 1e-6) {
+          tangents[i] = 0;
+          tangents[i + 1] = 0;
+        } else {
+          const a = tangents[i] / m[i];
+          const b = tangents[i + 1] / m[i];
+          const s = a * a + b * b;
+          if (s > 9) {
+            const t = 3 / Math.sqrt(s);
+            tangents[i] = t * a * m[i];
+            tangents[i + 1] = t * b * m[i];
+          }
+        }
+      }
+      let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+      for (let i = 0; i < n - 1; i++) {
+        const h = dx[i] / 3;
+        const c1x = pts[i].x + h;
+        const c1y = pts[i].y + tangents[i] * h;
+        const c2x = pts[i + 1].x - h;
+        const c2y = pts[i + 1].y - tangents[i + 1] * h;
+        d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${pts[i + 1].x.toFixed(2)} ${pts[i + 1].y.toFixed(2)}`;
+      }
+      return d;
+    }
+
+    function renderHeroSpline() {
+      const svg = document.getElementById('heroSplineSvg');
+      const stage = document.getElementById('heroStage');
+      const tt = document.getElementById('heroTooltip');
+      const timeline = state.stats?.timeline || [];
+      if (!timeline.length) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      const pal = getPalette();
+      const w = Math.max(260, stage.clientWidth - 20);
+      const h = 176;
+      const pad = { top: 14, right: 10, bottom: 22, left: 10 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const totals = timeline.map((b) => b.manusia + b['bot-google'] + b.ai + b['scraper-nyasar']);
+      const maxV = Math.max(2, ...totals);
+
+      const pts = timeline.map((b, i) => ({
+        x: pad.left + (timeline.length === 1 ? plotW / 2 : (i / (timeline.length - 1)) * plotW),
+        y: pad.top + plotH - (totals[i] / maxV) * plotH,
+        val: totals[i],
+        b,
+      }));
+
+      const linePath = monotonePath(pts);
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} L ${pts[0].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} Z`;
+
+      const gradId = 'amicroHeroGrad';
+      let html = `
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pal.ink}" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="${pal.ink}" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${w - pad.right}" y2="${pad.top + plotH}" stroke="${pal.grid}" />
+        <path d="${areaPath}" fill="url(#${gradId})" />
+        <path d="${linePath}" fill="none" stroke="${pal.ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle id="heroDot" r="4.5" fill="${pal.ink}" stroke="${pal.dark ? '#131313' : '#f4f4f6'}" stroke-width="2" style="display:none;" />
+      `;
+
+      // X axis labels (sparse, clean)
+      const labelIdx = [0, Math.floor((pts.length - 1) / 3), Math.floor(((pts.length - 1) * 2) / 3), pts.length - 1];
+      [...new Set(labelIdx)].forEach((idx) => {
+        const p = pts[idx];
+        const anchor = idx === 0 ? 'start' : idx === pts.length - 1 ? 'end' : 'middle';
+        html += `<text x="${p.x}" y="${h - 4}" text-anchor="${anchor}" font-size="9.5" fill="${pal.muted}" font-family="ui-monospace, monospace">${fmtBucket(p.b.ts, state.range)}</text>`;
+      });
+
+      // Hit zones
+      const step = plotW / Math.max(1, pts.length - 1);
+      pts.forEach((p, i) => {
+        const hx = Math.max(pad.left, p.x - step / 2);
+        const hw = Math.min(w - pad.right - hx, step);
+        html += `<rect class="hero-hz" data-idx="${i}" x="${hx}" y="0" width="${Math.max(8, hw)}" height="${h}" fill="transparent" />`;
+      });
+
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = html;
+
+      const dot = svg.querySelector('#heroDot');
+      svg.querySelectorAll('.hero-hz').forEach((zone) => {
+        zone.addEventListener('mouseenter', (ev) => {
+          const p = pts[Number(zone.dataset.idx)];
+          dot.setAttribute('cx', p.x);
+          dot.setAttribute('cy', p.y);
+          dot.style.display = 'block';
+          tt.innerHTML = `
+            <div class="tt-title">${fmtBucket(p.b.ts, state.range)}</div>
+            <div class="tt-row"><span class="tt-key">Total</span><strong>${p.val} req</strong></div>
+            <div class="tt-row"><span class="tt-key">Manusia</span><span>${p.b.manusia}</span></div>
+            <div class="tt-row"><span class="tt-key">AI</span><span>${p.b.ai}</span></div>
+          `;
+          tt.style.display = 'block';
+          const rect = stage.getBoundingClientRect();
+          tt.style.left = `${Math.min(rect.width - 158, Math.max(8, ev.clientX - rect.left + 12))}px`;
+          tt.style.top = '10px';
+        });
+        zone.addEventListener('mousemove', (ev) => {
+          const rect = stage.getBoundingClientRect();
+          tt.style.left = `${Math.min(rect.width - 158, Math.max(8, ev.clientX - rect.left + 12))}px`;
+        });
+        zone.addEventListener('mouseleave', () => {
+          dot.style.display = 'none';
+          tt.style.display = 'none';
+        });
+      });
+    }
+
+    function renderMiniSparks() {
+      const timeline = state.stats?.timeline || [];
+      if (!timeline.length) return;
+      const pal = getPalette();
+
+      CATS.forEach((cat) => {
+        const svg = document.getElementById(`spark-${cat}`);
+        const w = Math.max(120, svg.parentElement.clientWidth - 16);
+        const h = 44;
+        const padX = 3;
+        const padY = 6;
+        const vals = timeline.map((b) => b[cat] || 0);
+        const maxV = Math.max(1, ...vals);
+        const pts = vals.map((v, i) => ({
+          x: padX + (vals.length === 1 ? (w - padX * 2) / 2 : (i / (vals.length - 1)) * (w - padX * 2)),
+          y: padY + (h - padY * 2) * (1 - v / maxV),
+        }));
+        const line = monotonePath(pts);
+        const area = `${line} L ${pts[pts.length - 1].x.toFixed(2)} ${h} L ${pts[0].x.toFixed(2)} ${h} Z`;
+        const color = pal.series[cat];
+        const gid = `sg-${cat}`;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${pal.ink}" stop-opacity="${cat === 'manusia' ? 0.28 : cat === 'bot-google' ? 0.20 : cat === 'ai' ? 0.14 : 0.09}" />
+              <stop offset="100%" stop-color="${pal.ink}" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="${area}" fill="url(#${gid})" />
+          <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        `;
+      });
+    }
+
+    function renderStackedBars() {
+      const svg = document.getElementById('stackedBarSvg');
+      const stage = document.getElementById('barStage');
+      const tt = document.getElementById('barTooltip');
+      const timeline = state.stats?.timeline || [];
+      if (!timeline.length) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      const pal = getPalette();
+      const w = Math.max(260, stage.clientWidth - 20);
+      const h = 192;
+      const pad = { top: 10, right: 8, bottom: 24, left: 26 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const maxV = Math.max(4, ...timeline.map((b) => b.manusia + b['bot-google'] + b.ai + b['scraper-nyasar']));
+      const niceMax = Math.ceil(maxV / 4) * 4;
+      const step = plotW / timeline.length;
+      const barW = Math.max(6, Math.min(24, step * 0.58));
+
+      let html = '';
+      for (let i = 0; i <= 4; i++) {
+        const val = (niceMax / 4) * i;
+        const y = pad.top + plotH - (val / niceMax) * plotH;
+        html += `<line x1="${pad.left}" y1="${y}" x2="${w - pad.right}" y2="${y}" stroke="${pal.grid}" stroke-dasharray="2 2" />`;
+        html += `<text x="${pad.left - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="${pal.muted}" font-family="ui-monospace, monospace">${Math.round(val)}</text>`;
+      }
+
+      timeline.forEach((b, idx) => {
+        const x = pad.left + idx * step + (step - barW) / 2;
+        let accY = pad.top + plotH;
+        const nonZero = CATS.filter((c) => (b[c] || 0) > 0);
+
+        if (!nonZero.length) {
+          html += `<rect x="${x}" y="${pad.top + plotH - 2}" width="${barW}" height="2" rx="1" fill="${pal.grid}" />`;
+        } else {
+          nonZero.forEach((cat, segIdx) => {
+            const val = b[cat];
+            const segH = Math.max(3, (val / niceMax) * plotH);
+            const gap = segIdx > 0 ? 1.5 : 0;
+            const drawH = Math.max(2, segH - gap);
+            accY -= segH;
+            html += `<rect x="${x}" y="${accY}" width="${barW}" height="${drawH}" rx="4.5" fill="${pal.series[cat]}" />`;
+          });
+        }
+
+        const every = timeline.length > 14 ? 3 : 1;
+        if (idx % every === 0 || idx === timeline.length - 1) {
+          html += `<text x="${x + barW / 2}" y="${h - 6}" text-anchor="middle" font-size="9.5" fill="${pal.muted}" font-family="ui-monospace, monospace">${fmtBucket(b.ts, state.range)}</text>`;
+        }
+
+        html += `<rect class="bar-hz" data-idx="${idx}" x="${pad.left + idx * step}" y="${pad.top}" width="${step}" height="${plotH}" fill="transparent" />`;
+      });
+
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = html;
+
+      svg.querySelectorAll('.bar-hz').forEach((zone) => {
+        zone.addEventListener('mouseenter', (ev) => {
+          const b = timeline[Number(zone.dataset.idx)];
+          const total = b.manusia + b['bot-google'] + b.ai + b['scraper-nyasar'];
+          tt.innerHTML = `
+            <div class="tt-title">${fmtBucket(b.ts, state.range)} · ${total} req</div>
+            ${CATS.map((c) => `
+              <div class="tt-row">
+                <span class="tt-key"><i class="swatch-dot" style="background:${pal.series[c]}"></i>${CAT_LABELS[c]}</span>
+                <strong>${b[c] || 0}</strong>
+              </div>`).join('')}
+          `;
+          tt.style.display = 'block';
+          const rect = stage.getBoundingClientRect();
+          tt.style.left = `${Math.min(rect.width - 170, Math.max(8, ev.clientX - rect.left + 12))}px`;
+          tt.style.top = '10px';
+        });
+        zone.addEventListener('mousemove', (ev) => {
+          const rect = stage.getBoundingClientRect();
+          tt.style.left = `${Math.min(rect.width - 170, Math.max(8, ev.clientX - rect.left + 12))}px`;
+        });
+        zone.addEventListener('mouseleave', () => { tt.style.display = 'none'; });
+      });
+    }
+
+    function polar(cx, cy, r, deg) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function roundedArcPath(cx, cy, r, startDeg, endDeg) {
+      const span = endDeg - startDeg;
+      if (span <= 0.1) return '';
+      const s = polar(cx, cy, r, startDeg);
+      const e = polar(cx, cy, r, Math.min(endDeg, startDeg + 359.5));
+      const large = span > 180 ? 1 : 0;
+      return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+    }
+
+    function renderDonut() {
+      const svg = document.getElementById('donutSvg');
+      const counts = state.stats?.counts || { total: 0 };
+      const pal = getPalette();
+      const total = counts.total || 0;
+      const cx = 110;
+      const cy = 110;
+      const r = 74;
+      const strokeW = 24;
+
+      if (!total) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${pal.grid}" stroke-width="${strokeW}" />`;
+        document.getElementById('dcVal').textContent = '0';
+        document.getElementById('dcLbl').textContent = 'NO DATA';
+        document.getElementById('donutTitle').textContent = '0%';
+        document.getElementById('donutSub').textContent = 'kosong';
+        return;
+      }
+
+      const activeSegs = CATS.map((cat) => ({ cat, val: counts[cat] || 0 })).filter((s) => s.val > 0);
+      const gapDeg = activeSegs.length > 1 ? 14 : 0;
+      const usableDeg = 360 - gapDeg * activeSegs.length;
+
+      let cursor = 0;
+      let html = '';
+      activeSegs.forEach((seg) => {
+        const sweep = (seg.val / total) * usableDeg;
+        const inset = strokeW * 0.1;
+        const start = cursor + inset / 2;
+        const end = cursor + Math.max(0.8, sweep - inset / 2);
+        const isHover = state.hoverDonut === seg.cat;
+        html += `<path class="donut-seg" data-cat="${seg.cat}" data-val="${seg.val}"
+          d="${roundedArcPath(cx, cy, r, start, end)}"
+          fill="none"
+          stroke="${pal.series[seg.cat]}"
+          stroke-width="${isHover ? strokeW + 5 : strokeW}"
+          stroke-linecap="round"
+          style="cursor:pointer;transition:stroke-width 0.18s cubic-bezier(0.16,1,0.3,1);" />`;
+        cursor += sweep + gapDeg;
+      });
+
+      svg.innerHTML = html;
+
+      const updateCenter = (cat) => {
+        if (!cat) {
+          document.getElementById('dcVal').textContent = total.toLocaleString('id-ID');
+          document.getElementById('dcLbl').textContent = 'ALLOCATED';
+          document.getElementById('donutTitle').textContent = '100%';
+          document.getElementById('donutSub').textContent = `${activeSegs.length} kelas aktif`;
+        } else {
+          const val = counts[cat] || 0;
+          document.getElementById('dcVal').textContent = val.toLocaleString('id-ID');
+          document.getElementById('dcLbl').textContent = CAT_LABELS[cat].toUpperCase();
+          document.getElementById('donutTitle').textContent = pct(val, total);
+          document.getElementById('donutSub').textContent = CAT_LABELS[cat];
+        }
+      };
+
+      updateCenter(state.hoverDonut);
+
+      svg.querySelectorAll('.donut-seg').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          state.hoverDonut = el.dataset.cat;
+          renderDonut();
+        });
+        el.addEventListener('mouseleave', () => {
+          state.hoverDonut = null;
+          renderDonut();
+        });
+        el.addEventListener('click', () => {
+          setCategory(state.category === el.dataset.cat ? 'all' : el.dataset.cat);
+        });
+      });
+    }
+
+    function renderAllCharts() {
+      renderHeroSpline();
+      renderMiniSparks();
+      renderStackedBars();
+      renderDonut();
+    }
+
+    function renderStats() {
+      const s = state.stats;
+      if (!s) return;
+      const c = s.counts;
+
+      document.getElementById('heroTotal').textContent = c.total.toLocaleString('id-ID');
+      document.getElementById('barTotal').textContent = c.total.toLocaleString('id-ID');
+      const humanShare = pct(c.manusia || 0, c.total);
+      const botShare = pct(c.total - (c.manusia || 0), c.total);
+      document.getElementById('heroDelta').textContent = `${humanShare} manusia · ${botShare} bot/ai`;
+
+      CATS.forEach((cat) => {
+        document.getElementById(`num-${cat}`).textContent = (c[cat] || 0).toLocaleString('id-ID');
+        document.getElementById(`pct-${cat}`).textContent = pct(c[cat] || 0, c.total);
+      });
+
+      const aiB = s.meta.aiBreakdown || {};
+      document.getElementById('meta-manusia').textContent = `${s.meta.humanJsVerified} terverifikasi JS beacon`;
+      document.getElementById('meta-bot-google').textContent = `${s.meta.botDnsVerified} lolos FCrDNS`;
+      document.getElementById('meta-ai').textContent = `${aiB.training || 0} train · ${aiB['live-search'] || 0} search · ${aiB['user-fetch'] || 0} fetch`;
+      document.getElementById('meta-scraper-nyasar').textContent = `${s.meta.spoofedCount || 0} spoofed bot DNS`;
+
+      const clearDemoBtn = document.getElementById('clearDemoBtn');
+      clearDemoBtn.style.display = s.meta.demoCount > 0 ? 'inline-flex' : 'none';
+      clearDemoBtn.textContent = `Hapus Demo (${s.meta.demoCount})`;
+
+      if (s.proxyTarget) {
+        document.getElementById('modeSubtitle').textContent = `proxy → ${s.proxyTarget}`;
+      }
+
+      // Sync site select
+      const sel = document.getElementById('siteSelect');
+      const cur = state.site;
+      sel.innerHTML = ['<option value="all">Semua site</option>']
+        .concat((s.sites || []).map((st) => `<option value="${esc(st.site)}">${esc(st.site)} (${st.cnt})</option>`))
+        .join('');
+      if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+
+      document.querySelectorAll('.mini-kpi').forEach((card) => {
+        card.classList.toggle('active', card.dataset.cat === state.category);
+      });
+
+      renderAllCharts();
+      renderInsights();
+    }
+
+    function renderInsights() {
+      const s = state.stats;
+      if (!s) return;
+
+      const agents = (s.topAgents || []).slice(0, 6);
+      const maxA = Math.max(1, ...agents.map((a) => a.cnt));
+      document.getElementById('topAgents').innerHTML = agents.length
+        ? agents
+            .map(
+              (a) => `
+          <div class="meter-row">
+            <div class="meter-top">
+              <span class="meter-name">${esc(a.label)}</span>
+              <span class="meter-val">${a.cnt}</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${(a.cnt / maxA) * 100}%;opacity:${a.category === 'bot-google' ? 0.85 : a.category === 'ai' ? 0.58 : 0.35}"></div></div>
+            <div class="meter-meta">${esc(CAT_LABELS[a.category])} · ${esc(a.purpose || a.provider)}</div>
+          </div>`,
+            )
+            .join('')
+        : `<div class="empty">Belum ada bot / AI</div>`;
+
+      const paths = (s.topPaths || []).slice(0, 6);
+      const maxP = Math.max(1, ...paths.map((p) => p.cnt));
+      document.getElementById('topPaths').innerHTML = paths.length
+        ? paths
+            .map(
+              (p) => `
+          <div class="meter-row">
+            <div class="meter-top">
+              <span class="meter-name" title="${esc(p.path)}">${esc(p.path)}</span>
+              <span class="meter-val">${p.cnt}</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${(p.cnt / maxP) * 100}%"></div></div>
+            <div class="meter-meta">M:${p.human_cnt} · G:${p.google_cnt} · AI:${p.ai_cnt} · S:${p.scraper_cnt}</div>
+          </div>`,
+            )
+            .join('')
+        : `<div class="empty">Belum ada data path</div>`;
+
+      const refs = (s.topReferers || []).slice(0, 6);
+      const maxR = Math.max(1, ...refs.map((r) => r.cnt));
+      document.getElementById('topReferers').innerHTML = refs.length
+        ? refs
+            .map(
+              (r) => `
+          <div class="meter-row">
+            <div class="meter-top">
+              <span class="meter-name">${esc(r.source_host)}</span>
+              <span class="meter-val">${r.cnt}</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${(r.cnt / maxR) * 100}%"></div></div>
+            <div class="meter-meta">${pct(r.cnt, s.counts.manusia || 1)} dari trafik manusia</div>
+          </div>`,
+            )
+            .join('')
+        : `<div class="empty">Belum ada pengunjung manusia</div>`;
+    }
+
+    function renderChips(v) {
+      const chips = [];
+      if (v.dns_status === 'verified') chips.push('<span class="chip solid">DNS OK</span>');
+      else if (v.dns_status === 'failed') chips.push('<span class="chip dashed">DNS FAKE</span>');
+      else if (v.dns_status === 'pending') chips.push('<span class="chip">DNS…</span>');
+
+      if (v.js_verified) chips.push('<span class="chip solid">JS</span>');
+      if (v.purpose && ['training', 'live-search', 'user-fetch', 'honeypot', 'spoofed-bot', 'scanner'].includes(v.purpose)) {
+        chips.push(`<span class="chip">${esc(v.purpose)}</span>`);
+      }
+      if (v.source === 'demo') chips.push('<span class="chip">demo</span>');
+      if (!chips.length) chips.push('<span class="chip">ua+hdr</span>');
+      return chips.join('');
+    }
+
+    function renderVisits(flashId = null) {
+      const tbody = document.getElementById('visitsBody');
+      if (!state.visits.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada log cocok — klik <strong>+ Simulasi</strong> atau <strong>Pasang ke Web</strong>.</td></tr>`;
+        return;
+      }
+
+      const pal = getPalette();
+      tbody.innerHTML = state.visits
+        .map((v) => {
+          const isOpen = state.expandedId === v.id;
+          const flash = flashId === v.id ? 'flash' : '';
+          const origin = v.referer_host || 'Direct';
+          const country = v.country ? ` · ${esc(v.country)}` : '';
+
+          let html = `
+            <tr class="visit-row ${flash}" data-id="${v.id}">
+              <td class="mono" style="color:var(--text-dim);white-space:nowrap;">${fmtTime(v.ts)}</td>
+              <td><span class="cat-pill ${esc(v.category)}"><i class="swatch-dot" style="background:${v.category === 'manusia' ? 'currentColor' : pal.series[v.category]}"></i>${esc(CAT_LABELS[v.category] || v.category)}</span></td>
+              <td>
+                <div style="font-weight:600;letter-spacing:-0.01em;">${esc(v.label)}</div>
+                <div class="mono" style="font-size:10px;color:var(--text-dim);">${esc(v.provider || '')}</div>
+              </td>
+              <td class="path-cell" title="${esc(v.path + (v.query || ''))}">${esc(v.path + (v.query || ''))}</td>
+              <td class="mono" style="font-size:11px;color:var(--text-muted);white-space:nowrap;">${esc(origin)}${country}</td>
+              <td>${renderChips(v)}</td>
+              <td class="mono" style="font-size:11.5px;font-weight:${v.status >= 400 ? 700 : 500};color:${v.status >= 400 ? 'var(--text)' : 'var(--text-muted)'};">${esc(v.status)}</td>
+            </tr>`;
+
+          if (isOpen) {
+            const reasons = (v.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('') || '<li>-</li>';
+            html += `
+              <tr class="detail-row">
+                <td colspan="7">
+                  <div class="detail-grid">
+                    <div>
+                      <div class="detail-label">Alasan Klasifikasi (confidence: ${esc(v.confidence)})</div>
+                      <ul class="reasons-list">${reasons}</ul>
+                    </div>
+                    <div>
+                      <div class="detail-label">Metadata</div>
+                      <div class="detail-val">
+                        site: ${esc(v.site)} · ${esc(v.method)} · source: ${esc(v.source)}<br/>
+                        ip_masked: ${esc(v.ip_masked)} · hash: ${esc(v.ip_hash)}<br/>
+                        ${(v.asn || v.as_org) ? `network: ${esc(v.asn || "")} ${esc(v.as_org || "")}<br/>` : ""}
+                        accept-lang: ${esc(v.accept_lang || '-')} · sec-fetch: ${esc(v.sec_fetch_mode || '-')}
+                      </div>
+                    </div>
+                    <div style="grid-column:1 / -1;">
+                      <div class="detail-label">User-Agent</div>
+                      <div class="detail-val">${esc(v.user_agent || '(kosong)')}</div>
+                    </div>
+                    ${v.referer ? `<div style="grid-column:1 / -1;"><div class="detail-label">Referer</div><div class="detail-val">${esc(v.referer)}</div></div>` : ''}
+                  </div>
+                </td>
+              </tr>`;
+          }
+          return html;
+        })
+        .join('');
+
+      tbody.querySelectorAll('tr.visit-row').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const id = Number(tr.dataset.id);
+          state.expandedId = state.expandedId === id ? null : id;
+          renderVisits();
+        });
+      });
+    }
+
+    function showAuthGate(msg = "") {
+      const gate = document.getElementById("authGate");
+      gate.classList.add("open");
+      const err = document.getElementById("authError");
+      if (msg) { err.textContent = msg; err.style.display = "block"; }
+      else { err.style.display = "none"; }
+    }
+    function hideAuthGate() {
+      document.getElementById("authGate").classList.remove("open");
+    }
+    async function fetchStats() {
+      const qs = new URLSearchParams({ range: state.range, site: state.site });
+      const res = await fetch(`/api/radar/stats?${qs}`);
+      if (res.status === 401) { showAuthGate(); return false; }
+      if (!res.ok) return false;
+      state.stats = await res.json();
+      renderStats();
+      return true;
+    }
+
+    async function fetchVisits() {
+      const qs = new URLSearchParams({ category: state.category, site: state.site, q: state.q, limit: "80" });
+      const res = await fetch(`/api/radar/visits?${qs}`);
+      if (res.status === 401) { showAuthGate(); return false; }
+      if (!res.ok) return false;
+      const data = await res.json();
+      state.visits = data.items || [];
+      document.getElementById("feedCount").textContent = `${data.total ?? state.visits.length} log`;
+      renderVisits();
+      return true;
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('#catTabs .tab').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
+      document.querySelectorAll('.mini-kpi').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
+      fetchVisits();
+    }
+
+    async function openInstallModal() {
+      const modal = document.getElementById('installModal');
+      const body = document.getElementById('snippetsBody');
+      modal.classList.add('open');
+      try {
+        const res = await fetch('/api/snippets');
+        const sn = await res.json();
+        const blocks = [
+          { title: '1. Next.js Middleware (Portofolio Next.js / Vercel)', code: sn.nextjs },
+          { title: '2. Express / Node.js Middleware', code: sn.express },
+          { title: '3. JS Beacon + Honeypot Link', code: sn.html },
+          { title: '4. Reverse Proxy Mode', code: sn.proxy },
+          { title: '5. Tes cepat via curl', code: sn.curl },
+        ];
+        body.innerHTML = blocks
+          .map(
+            (b, i) => `
+          <div class="mono" style="font-size:11px;font-weight:650;margin-top:${i ? '10px' : '0'};">${esc(b.title)}</div>
+          <div class="code-block"><button class="copy-btn" data-idx="${i}">Copy</button><code>${esc(b.code)}</code></div>`,
+          )
+          .join('');
+        body.querySelectorAll('.copy-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(blocks[Number(btn.dataset.idx)].code);
+              toast('Snippet dicopy');
+            } catch {
+              toast('Gagal copy otomatis');
+            }
+          });
+        });
+      } catch (err) {
+        body.innerHTML = `<p class="mono">Error: ${esc(err.message)}</p>`;
+      }
+    }
+
+    function connectSSE() {
+      const pill = document.getElementById('livePill');
+      const txt = document.getElementById('liveText');
+      const es = new EventSource('/api/stream');
+      es.addEventListener('hello', () => {
+        pill.classList.remove('offline');
+        txt.textContent = 'LIVE';
+      });
+      es.addEventListener('visit:new', (e) => {
+        const visit = JSON.parse(e.data);
+        const okCat = state.category === 'all' || visit.category === state.category;
+        const okSite = state.site === 'all' || visit.site === state.site;
+        const okQ =
+          !state.q ||
+          `${visit.path} ${visit.user_agent} ${visit.label} ${visit.provider}`.toLowerCase().includes(state.q.toLowerCase());
+        if (okCat && okSite && okQ) {
+          state.visits.unshift(visit);
+          if (state.visits.length > 80) state.visits.pop();
+          renderVisits(visit.id);
+        }
+        fetchStats();
+      });
+      es.addEventListener('visit:update', (e) => {
+        const upd = JSON.parse(e.data);
+        const idx = state.visits.findIndex((v) => v.id === upd.id);
+        if (idx !== -1) {
+          if (state.category !== 'all' && upd.category !== state.category) state.visits.splice(idx, 1);
+          else state.visits[idx] = upd;
+          renderVisits(upd.id);
+        }
+        fetchStats();
+      });
+      es.addEventListener('visits:batch', () => { fetchStats(); fetchVisits(); });
+      es.addEventListener('visits:cleared', () => { fetchStats(); fetchVisits(); });
+      es.onerror = () => {
+        pill.classList.add('offline');
+        txt.textContent = 'RETRY';
+      };
+    }
+
+    // Bindings
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('#rangeSwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.range = btn.dataset.range;
+        document.querySelectorAll('#rangeSwitch button').forEach((b) => b.classList.toggle('active', b === btn));
+        fetchStats();
+      });
+    });
+
+    document.getElementById('siteSelect').addEventListener('change', (e) => {
+      state.site = e.target.value;
+      fetchStats();
+      fetchVisits();
+    });
+
+    document.querySelectorAll('.mini-kpi').forEach((card) => {
+      card.addEventListener('click', () => setCategory(state.category === card.dataset.cat ? 'all' : card.dataset.cat));
+    });
+
+    document.querySelectorAll('#catTabs .tab').forEach((tab) => {
+      tab.addEventListener('click', () => setCategory(tab.dataset.cat));
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(() => {
+        state.q = e.target.value.trim();
+        fetchVisits();
+      }, 160);
+    });
+
+    document.getElementById("simulateBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("simulateBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/radar/simulate", { method: "POST" });
+        if (res.ok) { toast("+12 simulasi ditambahkan"); await Promise.all([fetchStats(), fetchVisits()]); }
+      } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("clearDemoBtn").addEventListener("click", async () => {
+      await fetch("/api/radar/visits?scope=demo", { method: "DELETE" });
+      toast("Data simulasi dihapus");
+      await Promise.all([fetchStats(), fetchVisits()]);
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", async () => {
+      if (!confirm("Hapus semua log di Cloudflare D1?")) return;
+      await fetch("/api/radar/visits?scope=all", { method: "DELETE" });
+      toast("Semua log dibersihkan");
+      await Promise.all([fetchStats(), fetchVisits()]);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/radar/auth", { method: "DELETE" });
+      showAuthGate();
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = document.getElementById("authKeyInput").value.trim();
+      const res = await fetch("/api/radar/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key }),
+      });
+      if (!res.ok) { showAuthGate("Kunci akses salah."); return; }
+      document.getElementById("authKeyInput").value = "";
+      hideAuthGate();
+      await Promise.all([fetchStats(), fetchVisits()]);
+      toast("Dashboard terbuka");
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('installModal').classList.remove('open');
+    });
+    document.getElementById('installModal').addEventListener('click', (e) => {
+      if (e.target.id === 'installModal') e.target.classList.remove('open');
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.stats) renderAllCharts();
+    });
+
+    // Init
+    applyTheme(localStorage.getItem('radar-theme') || 'dark');
+    fetchStats();
+    fetchVisits();
+    setInterval(() => {
+      if (document.hidden || document.getElementById("authGate").classList.contains("open")) return;
+      fetchStats();
+      fetchVisits();
+    }, 8000);
+  </script>
+</body>
+</html>
