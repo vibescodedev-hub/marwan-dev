@@ -1,0 +1,92 @@
+# Marwan Ruagadi — Complete Technical Dossier (llms-full.txt)
+
+- **Full Name:** Marwan Ruagadi
+- **Brand / Alias:** marwan-dev, vibescodedev-hub, vibecode.dev
+- **Role:** Systems Engineer & DAST OWASP Researcher
+- **Location:** Palu, Sulawesi Tengah (Central Sulawesi), Indonesia (UTC+8 / WITA)
+- **Official Portfolio (Canonical):** https://marwanruagadi.pages.dev
+- **GitHub:** https://github.com/vibescodedev-hub
+- **Email:** vibescode.dev@gmail.com
+- **WhatsApp:** https://wa.me/6281340355921
+- **Languages:** Indonesian (id), English (en)
+- **Daily Environment:** Arch Linux & Kali Linux (dual-boot), terminal-first workflows, Docker, Obsidian knowledge vault
+
+## Summary
+
+Marwan Ruagadi's work sits at the intersection of systems engineering, OWASP Top 10 / WSTG web application security research (offensive-defensive), and resilient production web engineering. Every security finding is documented deterministically with reproducible evidence and actionable remediation for engineering teams.
+
+## Technical Capabilities
+
+- **Web & Systems Architecture:** Next.js 15, React 19, TypeScript, JavaScript, Tailwind CSS v4, Prisma ORM, PostgreSQL, Supabase, SQLite
+- **DAST, OWASP & Automation:** OWASP Top 10 / WSTG, SARIF Reporting, Node.js, Express 5, Python, MCP (Model Context Protocol), Local REST API, WebSocket, Zod
+- **Graphics & Linux Systems:** WebGL, GLSL Shaders, Three.js, Canvas 2D, Arch Linux, Kali Linux, Docker, Git, Tauri v2
+
+## Services Offered
+
+1. **Audit Keamanan Web (OWASP / DAST):** Deterministic web vulnerability testing based on OWASP Top 10 / WSTG with technical remediation reports and SARIF output.
+2. **Aplikasi Web & Sistem Full-Stack:** Production web apps, multi-role access control, managed databases, and CI/CD deployment.
+3. **Otomasi Alur Kerja & Runtime AI (MCP):** Local/cloud AI agent integrations, MCP servers, approval gates, and internal-data workflow automation.
+
+## Active & Featured Projects (2026)
+
+### 1. Website Kelas X TKJ BK — Production
+- **URL:** https://website-kelas-xtkj-bk.vercel.app
+- **Role:** Full-stack Developer
+- **Stack:** Next.js 15, React 19, TypeScript, Prisma ORM, Supabase PostgreSQL, Tailwind CSS v4
+- **Details:** Multi-role portal (Developer, Admin, User) with 9 relational Prisma models, bcrypt password hashing, HMAC sessions, rate limiting, activity logs, and moderated gallery.
+
+### 2. Singularity — Completed
+- **Role:** Graphics & Frontend
+- **Stack:** React 19, WebGL, GLSL, Three.js, Vite, Python
+- **Details:** Real-time 360° Kerr black hole simulation with GPU raymarching, gravitational light deflection, volumetric accretion disk, and relativistic Doppler beaming. Presets: Sagittarius A*, Gargantua, M87*, Quasar.
+
+### 3. WebSpider — Active
+- **Role:** Systems & Security Engineer
+- **Stack:** Node.js ≥ 22.5, Express 5, SQLite (`node:sqlite`), WebSocket, Cheerio
+- **Details:** Local multi-source meta-search engine and OSINT/DAST crawler combining GitHub, Hacker News, Wikipedia, Wayback, urlscan, and Tavily via Reciprocal Rank Fusion. Respects `robots.txt` in OSINT mode, provides real-time WebSocket spider dashboard, and exports JSON, Markdown, HTML, and SARIF reports.
+
+### 4. Galaksi Bima Sakti (Obsidian Plugin) — Active
+- **Role:** Plugin Developer
+- **Stack:** JavaScript, Obsidian API, Canvas 2D, CSS
+- **Details:** Maps 1,000+ Markdown notes as stars across a barred spiral galaxy (Sagittarius A* central bar + 4 spiral arms) with zero-dependency procedural textures, 3D tilt (<1 ms/frame), wikilink constellations, growth timeline replay, and inline Markdown preview drawer.
+
+### 5. Obsidian Memory Bridge — Active
+- **Role:** Tooling Developer
+- **Stack:** Python, Local REST API, Hooks, Linux
+- **Details:** Cross-agent persistent memory bridge connecting Antigravity, Claude Code, Codex, and Hermes sessions to an Obsidian vault shared across dual-boot Arch Linux and Kali Linux.
+
+### 6. Blackhole-sim — Prototype
+- **Role:** Solo Developer
+- **Stack:** React, WebGL, GLSL, Python
+- **Details:** Early volumetric raymarching experiment implementing Shakura-Sunyaev accretion disk profiles and Doppler beaming (foundation for Singularity).
+
+## Archived & Legacy Projects (2026)
+
+- **OPPO Pocket Server:** Android device repurposed via Termux as a low-power personal server with monitoring dashboard, file server, Python HTTP API, and local LLM inference (`llama.cpp`).
+- **Meridian (AI Operations Dashboard):** Local agent control UI built with React 18, Express 5, SSE streaming tool loop, MCP SDK, Zod 4 validation, strict CSP, approval gates, and encrypted credential storage.
+- **Lucy (Desktop AI Companion):** Tauri v2 desktop app combining a 3D VRM avatar (Three.js), local Kokoro-82M TTS, and local LLM via Ollama.
+- **RAT // Safety Simulator:** Defensive blue-team educational simulator with synthetic telemetry scenarios, explicit consent flow, instant kill switch, and SOC-style triage (React 19, Express 5, SQLite, Zod).
+- **ARTEX (Research Archive):** Open-source DAST/OSINT security tooling research executed inside an isolated Docker lab.
+- **Website Kelas v1 (Legacy):** First-generation class portal using React 18, Vite, PHP 8.4, and SQLite prior to migrating to Next.js 15 + Supabase.
+- **Dark Eagle (Legacy):** Early Python learning archive exploring HTTP request mechanics and ethical web security principles.
+
+## Certifications (2026)
+
+- **Ventoy Project:** Root CA Digital Certificate: MOK (UEFI Secure Boot, MOK, PKI)
+- **freeCodeCamp:** Responsive Web Design — 300 hours (HTML, CSS)
+- **Meta × Coursera:** Front End Development Libraries (React, Front-end)
+- **eLearning College:** Programmer — Skill Competency
+
+## Frequently Asked Questions (Factual Q&A)
+
+**Q: Who is Marwan Ruagadi?**
+A: Marwan Ruagadi (also known as `marwan-dev` / `vibescodedev-hub`) is a Systems Engineer and DAST OWASP Researcher from Palu, Central Sulawesi, Indonesia. His official portfolio is https://marwanruagadi.pages.dev.
+
+**Q: What does Marwan Ruagadi specialize in?**
+A: Deterministic web security auditing (DAST / OWASP Top 10 / WSTG / SARIF), full-stack web engineering (Next.js 15, React 19, TypeScript, Prisma, PostgreSQL/Supabase), MCP-based AI agent runtimes, and real-time WebGL/GLSL graphics compute.
+
+**Q: What is Marwan Ruagadi's official current website?**
+A: His current canonical portfolio is https://marwanruagadi.pages.dev, replacing older discontinued Vercel preview domains.
+
+**Q: How can someone contact Marwan Ruagadi?**
+A: Via email at vibescode.dev@gmail.com, WhatsApp at https://wa.me/6281340355921, or GitHub at https://github.com/vibescodedev-hub.

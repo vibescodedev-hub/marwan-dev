@@ -138,6 +138,7 @@ const SCRAPER_CLIENT_RULES = [
 ];
 
 const SEO_SCRAPER_RULES = [
+  { re: /WebSpider/i, label: "WebSpider", provider: "OSINT Tool" },
   { re: /AhrefsBot/i, label: "AhrefsBot", provider: "Ahrefs SEO" },
   { re: /SemrushBot/i, label: "SemrushBot", provider: "Semrush SEO" },
   { re: /MJ12bot/i, label: "MJ12bot", provider: "Majestic SEO" },

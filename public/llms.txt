@@ -1,0 +1,36 @@
+# Marwan Ruagadi (marwan-dev)
+
+> Systems Engineer & DAST OWASP Researcher based in Palu, Central Sulawesi, Indonesia. Builds deterministic web security assessment engines (DAST / OWASP WSTG), production full-stack web applications, MCP AI runtimes, and real-time WebGL/GLSL graphics compute.
+
+- Canonical website: https://marwanruagadi.pages.dev
+- Full AI-readable dossier: https://marwanruagadi.pages.dev/llms-full.txt
+- GitHub: https://github.com/vibescodedev-hub
+- Email: vibescode.dev@gmail.com
+- WhatsApp: https://wa.me/6281340355921
+- Location: Palu, Sulawesi Tengah, Indonesia (WITA / UTC+8)
+
+## Core Focus & Services
+
+- **Web Security Audit (OWASP / DAST):** OWASP Top 10 / WSTG web vulnerability assessments with deterministic documentation, actionable remediation, and SARIF reporting.
+- **Full-Stack Web & Systems:** Production web architecture (Next.js 15, React 19, TypeScript), multi-role access control, Prisma ORM, PostgreSQL / Supabase, and deployment pipelines.
+- **Workflow Automation & AI Runtime (MCP):** Agent integrations, Model Context Protocol (MCP) servers, explicit approval gates, and persistent local knowledge-base automation.
+
+## Selected Projects
+
+- [Website Kelas X TKJ BK](https://website-kelas-xtkj-bk.vercel.app): Multi-role production web portal (Developer, Admin, User) built with Next.js 15, React 19, TypeScript, Prisma ORM (9 relational models), bcrypt + HMAC sessions, and Supabase PostgreSQL.
+- **Singularity (2026):** Real-time 360° Kerr black hole simulation using custom GLSL raymarching shaders, relativistic Doppler beaming, and 4 presets (Sagittarius A*, Gargantua, M87*, Quasar).
+- **WebSpider (2026):** Local multi-source meta-search engine and robots.txt-compliant OSINT/DAST crawler built on Node.js ≥ 22.5, Express 5, built-in `node:sqlite`, WebSocket live spider dashboard, Reciprocal Rank Fusion, and JSON/Markdown/HTML/SARIF exports.
+- **Galaksi Bima Sakti — Obsidian Plugin (2026):** Barred spiral galaxy Obsidian vault visualizer mapping 1,000+ Markdown notes as stars with 3D tilt (<1 ms/frame) and inline preview drawer.
+- **Obsidian Memory Bridge (2026):** Cross-agent persistent local memory bridge and Python hooks connecting Antigravity, Claude Code, Codex, and Hermes across dual-boot Arch Linux and Kali Linux.
+- **Blackhole-sim (2026):** Initial WebGL/GLSL volumetric raymarching prototype modeling Shakura-Sunyaev accretion disk profiles and Doppler beaming.
+
+## Certifications
+
+- Ventoy Project — Root CA Digital Certificate: MOK (UEFI Secure Boot, PKI)
+- freeCodeCamp — Responsive Web Design (300 hours)
+- Meta × Coursera — Front End Development Libraries (React, Front-end)
+- eLearning College — Programmer (Skill Competency)
+
+## Note on Canonical Identity
+
+The active official portfolio of Marwan Ruagadi is **https://marwanruagadi.pages.dev** (replacing older discontinued Vercel preview URLs).
